@@ -38,7 +38,7 @@ With only 54 diabetic patients in the test set, each patient shifts sensitivity 
 
 ## Dataset
 
-- **Pima Indians Diabetes Database** (originally from the National Institute of Diabetes and Digestive and Kidney Diseases); also available on [Kaggle](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database). The notebook loads the same data from a public CSV mirror, so no Kaggle login is needed.
+- **Pima Indians Diabetes Database** available on [Kaggle](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database). The notebook loads the same data from a public CSV mirror, so no Kaggle login is needed.
 - 768 adult women, 8 predictors, binary outcome. About 35% are diabetic.
 - Predictors: Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age.
 - **Key data assumption:** zeros in Glucose, BloodPressure, SkinThickness, Insulin and BMI are biologically impossible, so they were treated as **missing values**. This is an assumption, not documented ground truth. After the conversion, about 48.7% of Insulin and about 30% of SkinThickness are missing.
@@ -52,7 +52,7 @@ With only 54 diabetic patients in the test set, each patient shifts sensitivity 
 | **Data quality** | Replaced impossible zeros with NaN; plausibility checks against clinical ranges; duplicate check; IQR outlier counts |
 | **EDA** | Class balance, distributions by outcome, boxplots, correlation matrix, pairplot, missingness |
 | **Split** | Stratified 80/20 train/test (`random_state=42`); test set held back until the final evaluation |
-| **Preprocessing** | Median imputation and Yeo-Johnson power transform, fitted **inside** cross-validation folds using scikit-learn `Pipeline`s, so no information leaks from validation or test data |
+| **Preprocessing** | Median imputation, fitted **inside** cross-validation folds using scikit-learn `Pipeline`s, so no information leaks from validation or test data |
 | **Class imbalance** | `class_weight="balanced"` instead of resampling |
 | **Model comparison** | Logistic Regression, SVM (RBF), KNN, Random Forest, Hist Gradient Boosting, compared with 5-fold stratified cross-validation on the training set |
 | **Tuning** | `GridSearchCV` over the regularization strength `C`, scored by ROC-AUC (best `C = 0.3`) |
@@ -153,8 +153,8 @@ Smith, J.W., Everhart, J.E., Dickson, W.C., Knowler, W.C., Johannes, R.S. (1988)
 
 ## Author
 
-**YOUR NAME** · your.email@example.com · [LinkedIn](https://linkedin.com/in/YOUR-PROFILE)
-Prepared as a portfolio project for [PROGRAM NAME] application.
+Dr Dina Elsie
+Prepared as a portfolio project.
 
 ## License
 
